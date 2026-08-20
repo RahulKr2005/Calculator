@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Advanced Calculator</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="dark-theme">
+    <div class="app-container">
+        <!-- Header -->
+        <header>
+            <div class="logo">
+                <i class="fa-solid fa-calculator"></i>
+                <span>CalcPro</span>
+            </div>
+            <div class="controls">
+                <button id="btn-shortcuts" class="icon-btn" title="Keyboard Shortcuts" aria-label="Keyboard Shortcuts"><i class="fa-solid fa-keyboard"></i></button>
+                <button id="btn-about" class="icon-btn" title="About" aria-label="About"><i class="fa-solid fa-circle-info"></i></button>
+                <button id="btn-theme" class="icon-btn" title="Toggle Theme" aria-label="Toggle Theme"><i class="fa-solid fa-sun"></i></button>
+            </div>
+        </header>
+
+        <!-- Main Layout -->
+        <main class="main-content">
+            <!-- Calculator Section -->
+            <section class="calculator-card">
+                <!-- Top toggles -->
+                <div class="calc-toggles">
+                    <button id="toggle-scientific" class="toggle-btn">Scientific</button>
+                    <button id="toggle-angle" class="toggle-btn hidden">DEG</button>
+                </div>
+                
+                <!-- Display -->
+                <div class="display-container">
+                    <div class="status-bar">
+                        <span id="memory-indicator" class="hidden">M</span>
+                    </div>
+                    <div class="expression" id="expression"></div>
+                    <div class="result" id="result">0</div>
+                </div>
+
+                <!-- Memory Keys -->
+                <div class="memory-keys">
+                    <button class="mem-btn" data-mem="MC">MC</button>
+                    <button class="mem-btn" data-mem="MR">MR</button>
+                    <button class="mem-btn" data-mem="M+">M+</button>
+                    <button class="mem-btn" data-mem="M-">M-</button>
+                    <button class="mem-btn" data-mem="MS">MS</button>
+                </div>
+
+                <!-- Keypad -->
+                <div class="keypad" id="keypad">
+                    <!-- Scientific Keys (Hidden in standard mode) -->
+                    <div class="scientific-keys hidden" id="scientific-keys">
+                        <button class="sci-btn" data-sci="sin">sin</button>
+                        <button class="sci-btn" data-sci="cos">cos</button>
+                        <button class="sci-btn" data-sci="tan">tan</button>
+                        <button class="sci-btn" data-sci="asin">sin⁻¹</button>
+                        <button class="sci-btn" data-sci="acos">cos⁻¹</button>
+                        <button class="sci-btn" data-sci="atan">tan⁻¹</button>
+                        <button class="sci-btn" data-sci="log">log</button>
+                        <button class="sci-btn" data-sci="ln">ln</button>
+                        <button class="sci-btn" data-sci="sqrt">√</button>
+                        <button class="sci-btn" data-sci="sqr">x²</button>
+                        <button class="sci-btn" data-sci="cube">x³</button>
+                        <button class="sci-btn" data-sci="pow">xʸ</button>
+                        <button class="sci-btn" data-sci="inv">1/x</button>
+                        <button class="sci-btn" data-sci="fact">n!</button>
+                        <button class="sci-btn" data-sci="pi">π</button>
+                        <button class="sci-btn" data-sci="e">e</button>
+                        <button class="sci-btn" data-sci="(">(</button>
+                        <button class="sci-btn" data-sci=")">)</button>
+                    </div>
+
+                    <!-- Standard Keys -->
+                    <div class="standard-keys">
+                        <button class="action-btn text-danger" data-action="clear">AC</button>
+                        <button class="action-btn text-warning" data-action="delete"><i class="fa-solid fa-delete-left"></i></button>
+                        <button class="action-btn" data-action="percent">%</button>
+                        <button class="op-btn" data-op="÷">÷</button>
+
+                        <button class="num-btn" data-num="7">7</button>
+                        <button class="num-btn" data-num="8">8</button>
+                        <button class="num-btn" data-num="9">9</button>
+                        <button class="op-btn" data-op="×">×</button>
+
+                        <button class="num-btn" data-num="4">4</button>
+                        <button class="num-btn" data-num="5">5</button>
+                        <button class="num-btn" data-num="6">6</button>
+                        <button class="op-btn" data-op="-">-</button>
+
+                        <button class="num-btn" data-num="1">1</button>
+                        <button class="num-btn" data-num="2">2</button>
+                        <button class="num-btn" data-num="3">3</button>
+                        <button class="op-btn" data-op="+">+</button>
+
+                        <button class="action-btn" data-action="sign">+/-</button>
+                        <button class="num-btn" data-num="0">0</button>
+                        <button class="num-btn" data-num=".">.</button>
+                        <button class="eq-btn" data-action="calculate">=</button>
+                    </div>
+                </div>
+                <!-- Copy Result Button -->
+                <button id="btn-copy" class="copy-btn" title="Copy Result">
+                    <i class="fa-regular fa-copy"></i> Copy
+                </button>
+            </section>
+
+            <!-- History Section -->
+            <section class="history-card">
+                <div class="history-header">
+                    <h2>History</h2>
+                    <button id="btn-clear-history" class="icon-btn text-danger" title="Clear History"><i class="fa-solid fa-trash"></i></button>
+                </div>
+                <div class="history-list" id="history-list">
+                    <!-- History items injected here -->
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <div class="modal-overlay hidden" id="modal-shortcuts">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Keyboard Shortcuts</h3>
+                <button class="btn-close"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <ul class="shortcut-list">
+                    <li><span>0-9, .</span> <span>Numbers</span></li>
+                    <li><span>+, -, *, /</span> <span>Basic Operators</span></li>
+                    <li><span>Enter or =</span> <span>Calculate</span></li>
+                    <li><span>Backspace</span> <span>Delete Last</span></li>
+                    <li><span>Escape</span> <span>All Clear (AC)</span></li>
+                    <li><span>( , )</span> <span>Parentheses</span></li>
+                    <li><span>^</span> <span>Power (xʸ)</span></li>
+                    <li><span>!</span> <span>Factorial</span></li>
+                    <li><span>p</span> <span>Pi (π)</span></li>
+                    <li><span>e</span> <span>Euler's number (e)</span></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay hidden" id="modal-about">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>About CalcPro</h3>
+                <button class="btn-close"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <p><strong>CalcPro</strong> is an advanced, modern, fully responsive calculator.</p>
+                <p>Features include:</p>
+                <ul>
+                    <li>Standard and Scientific modes</li>
+                    <li>Calculation history with LocalStorage</li>
+                    <li>Memory functions</li>
+                    <li>Light & Dark themes</li>
+                    <li>Keyboard support</li>
+                    <li>Custom expression parser</li>
+                </ul>
+                <p>Built with ❤️ using HTML, CSS, and Vanilla JS.</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
